@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mic, MicOff, Settings, Volume2, Sparkles } from 'lucide-react';
+import { Mic, MicOff, Settings, Volume2, Sparkles, Bot, Settings2Icon } from 'lucide-react';
 import './App.css';
 
 const App = () => {
@@ -99,7 +99,7 @@ const App = () => {
           setStatusText('Error occurred. Try again.');
         }
       };
-      
+
       // Auto-start listening when app loads (with a small delay for initialization)
       const autoStartTimer = setTimeout(() => {
         try {
@@ -110,7 +110,7 @@ const App = () => {
           setStatusText('Tap the mic to start speaking');
         }
       }, 1000);
-      
+
       return () => clearTimeout(autoStartTimer);
     }
   }, [language]);
@@ -267,12 +267,12 @@ const App = () => {
       >
         <header className="app-header">
           <div className="logo">
-            <Sparkles size={20} className="logo-icon" />
+            < Bot size={20} className="Bot-icon" />
             <span>ZAZA</span>
           </div>
-          <Settings
+          < Settings2Icon
             size={20}
-            className="header-icon"
+            className="setting-icon"
             onClick={() => setShowSettings(!showSettings)}
           />
         </header>
